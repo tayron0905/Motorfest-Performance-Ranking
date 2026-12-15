@@ -63,3 +63,35 @@ button,a,input,select,textarea{ touch-action:manipulation; }
 @media (hover:none) and (pointer:coarse){
   button,.add-btn,.actions button,.close{min-height:44px}
 }
+
+/* Mobile leaderboard cards replace the wide desktop table */
+.mobile-car-list{display:none}
+@media(max-width:700px){
+  .table-wrap{display:none}
+  .mobile-car-list{display:grid;gap:12px}
+  .mobile-car-card{background:linear-gradient(145deg,#141e27,#0e151c);border:1px solid #293640;padding:17px 16px;box-shadow:0 10px 24px #0002}
+  .mobile-car-first{border-color:#8a7020;background:linear-gradient(145deg,#252111,#111920 72%)}
+  .mobile-card-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid #2a343d}
+  .mobile-place,.mobile-number{display:grid;gap:4px}
+  .mobile-place span,.mobile-number span,.mobile-card-stats>div>span,.mobile-card-notes>span{font-size:8px;font-weight:800;letter-spacing:1.5px;color:#7f8d98}
+  .mobile-place strong{display:flex;align-items:center;gap:7px;font:800 25px 'Barlow Condensed';color:var(--lime)}
+  .mobile-number{justify-items:end}
+  .mobile-number strong{font:700 15px 'Barlow Condensed';letter-spacing:1.5px;color:var(--lime);padding:5px 9px;border:1px solid #66551c;background:#2a2410}
+  .mobile-card-name{font:800 24px/1.05 'Barlow Condensed';color:#f0f3f5;margin-top:15px;overflow-wrap:anywhere}
+  .mobile-card-class{margin-top:9px}
+  .mobile-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px;padding:13px 0;border-top:1px solid #26323b;border-bottom:1px solid #26323b}
+  .mobile-card-stats>div{display:grid;gap:7px}
+  .mobile-card-stats>div+div{border-left:1px solid #2a343d;padding-left:14px}
+  .mobile-card-stats .lap-time{font-size:21px}
+  .mobile-rating{display:flex;align-items:center;gap:6px;color:var(--lime);font-size:17px}
+  .mobile-rating small{font-size:10px;color:#7f8d98;font-weight:500}
+  .mobile-card-notes{margin-top:13px}
+  .mobile-card-notes p{margin:6px 0 0;color:#aab5bd;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+  .mobile-card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px;padding-top:12px;border-top:1px solid #26323b}
+  .mobile-card-actions button{min-height:42px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#17212a;border:1px solid #34414a;color:#c1cbd2;font-size:9px;font-weight:800;letter-spacing:.7px}
+  .mobile-card-actions button.delete{color:#ff9999}
+  .mobile-empty{padding:38px 15px;text-align:center;border:1px solid #293640;color:#81909b}
+  .mobile-empty b,.mobile-empty span{display:block}
+  .mobile-empty b{font:800 18px 'Barlow Condensed';color:#e5ebef}
+  .mobile-empty span{font-size:11px;margin-top:7px}
+}
