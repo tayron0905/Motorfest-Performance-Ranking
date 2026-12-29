@@ -1,0 +1,26 @@
+name: Keep Supabase project active
+
+on:
+  schedule:
+    # Four small read-only requests per day (UTC).
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a read-only request to Supabase
+        env:
+          SUPABASE_URL: https://hhwecgsutzefmcxduryb.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_NMuj8PGMkI9Lu4CfD4tMCg_xra62h5h
+        run: |
+          curl --fail --silent --show-error \
+            --retry 2 --retry-delay 5 \
+            --output /dev/null \
+            --write-out "Supabase response: HTTP %{http_code}\n" \
+            --header "apikey: ${SUPABASE_PUBLISHABLE_KEY}" \
+            "${SUPABASE_URL}/rest/v1/vehicles?select=id&limit=1"
