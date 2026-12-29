@@ -1,6 +1,8 @@
 name: Keep Supabase project active
 
 on:
+  push:
+    branches: [main]
   schedule:
     # Four small read-only requests per day (UTC).
     - cron: "17 */6 * * *"
