@@ -101,3 +101,76 @@ button,a,input,select,textarea{ touch-action:manipulation; }
 .online-indicator{display:inline-flex;align-items:center;gap:5px;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
 .online-indicator svg{width:12px;height:12px;stroke-width:2}
 @media(max-width:700px){.topline-right{gap:7px;flex-wrap:wrap;justify-content:flex-end}.online-indicator{font-size:9px}}
+
+
+/* Mobile polish: balanced header and readable garage statistics */
+@media(max-width:700px){
+  .topline{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:center;
+    gap:9px;
+    min-height:66px;
+    padding:11px 0;
+    height:auto;
+    font-size:8px;
+    letter-spacing:.65px;
+  }
+  .topline>span:first-child{width:100%;text-align:left}
+  .topline>span:last-child{
+    width:100%;
+    max-width:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:7px;
+    flex-wrap:nowrap;
+    text-align:left;
+    white-space:nowrap;
+    font-size:7.5px;
+    letter-spacing:.25px;
+  }
+  .topline-right{gap:7px;flex-wrap:nowrap;justify-content:space-between}
+  .online-indicator{gap:3px;font-size:9px;flex-shrink:0}
+  .admin-link{flex-shrink:0}
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+  }
+  .stats .stat{
+    min-width:0;
+    min-height:112px;
+    padding:17px 12px;
+    border-right:1px solid var(--line);
+    border-top:0;
+  }
+  .stats .stat:nth-child(2){border-right:0}
+  .stats .stat:nth-child(3){
+    grid-column:1/-1;
+    min-height:94px;
+    border-top:1px solid var(--line);
+    border-right:0;
+    padding:15px 0;
+  }
+  .stat-label{font-size:8px;letter-spacing:.65px;gap:6px;line-height:1.3}
+  .stat-label svg{width:13px;height:13px;flex-shrink:0}
+  .stat strong{font-size:30px;line-height:1.05;margin-top:9px}
+  .time-stat{font-size:25px!important}
+  .stat small{
+    font-size:8px;
+    letter-spacing:.35px;
+    line-height:1.45;
+    margin-top:5px;
+    overflow-wrap:anywhere;
+    word-break:normal;
+    max-width:100%;
+  }
+}
+@media(max-width:380px){
+  .topline>span:last-child{font-size:6.7px;gap:5px;letter-spacing:0}
+  .topline-right{gap:5px}
+  .stats .stat{padding-left:9px;padding-right:9px}
+  .stat-label{font-size:7px}
+  .stat small{font-size:7.5px}
+}
